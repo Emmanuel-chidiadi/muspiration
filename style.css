@@ -998,6 +998,11 @@ body::before {
   }
 }
 
+/* Prevent decorative curves from creating horizontal overflow */
+#explore {
+  overflow-x: clip;
+}
+
 
 
 
