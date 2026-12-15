@@ -536,3 +536,250 @@ h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.25; }
 }
 
 
+/* =========================================================
+   MUSPIRATION VISUAL ENHANCEMENT
+   Balanced gradients, subtle texture and refined depth
+   ========================================================= */
+
+/* ---------- Subtle texture across the website ---------- */
+
+body {
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.8) 0.6px, transparent 0.8px);
+  background-size: 4px 4px;
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- Richer dark backgrounds ---------- */
+
+.hero {
+  background:
+    radial-gradient(
+      ellipse at 78% 42%,
+      rgba(37, 99, 235, 0.20),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 12% 90%,
+      rgba(37, 99, 235, 0.10),
+      transparent 38%
+    ),
+    var(--navy);
+}
+
+.section-navy {
+  background:
+    radial-gradient(
+      ellipse at 90% 15%,
+      rgba(37, 99, 235, 0.13),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 5% 90%,
+      rgba(37, 99, 235, 0.08),
+      transparent 35%
+    ),
+    var(--navy);
+}
+
+.site-footer {
+  background:
+    radial-gradient(
+      ellipse at 85% 0%,
+      rgba(37, 99, 235, 0.14),
+      transparent 45%
+    ),
+    var(--navy);
+}
+
+/* ---------- Refined white sections ---------- */
+
+.section-light {
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(37, 99, 235, 0.045),
+      transparent 38%
+    ),
+    var(--white);
+}
+
+/* ---------- Header refinement ---------- */
+
+.site-header {
+  background: rgba(11, 30, 63, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: box-shadow 0.3s ease;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Hero refinement ---------- */
+
+.hero-title {
+  text-shadow: 0 4px 30px rgba(37, 99, 235, 0.12);
+}
+
+.hero-art img {
+  filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.18));
+}
+
+.wave i {
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.22);
+}
+
+/* ---------- Explore cards ---------- */
+
+.pillar {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pillar:hover {
+  background: rgba(37, 99, 235, 0.09);
+  transform: translateY(-5px);
+}
+
+.pillar-icon {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.pillar:hover .pillar-icon {
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+/* ---------- Founder portrait ---------- */
+
+.founder-photo img {
+  box-shadow: 0 20px 45px rgba(11, 30, 63, 0.12);
+}
+
+.founder-photo::after {
+  transition: transform 0.35s ease;
+}
+
+.founder-photo:hover::after {
+  transform: translate(19px, 19px);
+}
+
+/* ---------- Buttons and links ---------- */
+
+.btn {
+  box-shadow: 0 5px 18px rgba(11, 30, 63, 0.08);
+}
+
+.btn-primary {
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.22);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.18);
+}
+
+.site-nav a::after {
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.35);
+}
+
+/* ---------- Contact section ---------- */
+
+.section-cobalt {
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(11, 30, 63, 0.22),
+      transparent 42%
+    ),
+    var(--cobalt);
+}
+
+.social-list a {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    padding-left 0.25s ease;
+}
+
+.social-list a:hover {
+  padding-left: 1rem;
+}
+
+/* ---------- Footer details ---------- */
+
+.footer-social a {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.footer-social a:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Selection colour ---------- */
+
+::selection {
+  background: var(--cobalt);
+  color: var(--white);
+}
+
+/* ---------- Mobile adjustments ---------- */
+
+@media (max-width: 899px) {
+  .hero {
+    background:
+      radial-gradient(
+        ellipse at 50% 65%,
+        rgba(37, 99, 235, 0.17),
+        transparent 55%
+      ),
+      var(--navy);
+  }
+
+  .pillar:hover {
+    transform: none;
+  }
+
+  .founder-photo:hover::after {
+    transform: translate(14px, 14px);
+  }
+
+  .social-list a:hover {
+    padding-left: 0.75rem;
+  }
+}
+
+/* ---------- Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pillar,
+  .pillar-icon,
+  .founder-photo::after,
+  .social-list a,
+  .footer-social a {
+    transition: none !important;
+  }
+
+  .pillar:hover,
+  .footer-social a:hover {
+    transform: none;
+  }
+}
+
+
+
