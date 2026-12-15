@@ -178,7 +178,8 @@
       ctx.clearRect(0, 0, width, height);
 
       var elapsed = time - startTime;
-      var progress = (elapsed % cycleDuration) / cycleDuration;
+      var motionTime = elapsed + 4200 * (1 - Math.exp(-elapsed / 1800)); 
+      var progress = (motionTime % cycleDuration) / cycleDuration;
 
       /* Gather particles towards a rotating formation, then disperse */
       var gather = (1 - Math.cos(progress * Math.PI * 2)) / 2;
@@ -186,11 +187,13 @@
 
       var centreX = width * 0.5;
       var centreY = height * 0.48;
-      var rotation = elapsed * 0.00016;
+      var rotation = motionTime * 0.00016;
 
       particles.forEach(function (p, index) {
-        p.x += p.drift * p.speed;
-        p.y -= p.speed;
+        var entranceBoost = 1 + 0.75 * (1 - smooth(Math.min(elapsed / 5000, 1)));
+        
+        p.x += p.drift * p.speed * entranceBoost;
+        p.y -= p.speed * entranceBoost;
 
         if (p.x < -10) { p.x = width + 10; }
         if (p.x > width + 10) { p.x = -10; }
