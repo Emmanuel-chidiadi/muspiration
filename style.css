@@ -1003,6 +1003,24 @@ body::before {
   overflow-x: clip;
 }
 
+/* ---------- MUSPIRATION: Clean section transitions ---------- */
+
+/* Remove the curved edge below the hero */
+.hero + .section-light {
+  border-radius: 0;
+}
+
+/* Remove the oversized curved navy transition above Explore */
+#explore::before {
+  content: none;
+}
+
+/* Keep the Explore section within the screen */
+#explore {
+  overflow-x: clip;
+}
+
+
 
 
 
