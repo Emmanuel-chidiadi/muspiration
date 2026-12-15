@@ -1003,21 +1003,33 @@ body::before {
   overflow-x: clip;
 }
 
-/* ---------- MUSPIRATION: Clean section transitions ---------- */
+/* ---------- MUSPIRATION: Refined section transitions ---------- */
 
-/* Remove the curved edge below the hero */
+/* Gentle rounded corners where the hero meets Who We Are */
 .hero + .section-light {
-  border-radius: 0;
+  border-radius: 36px 36px 0 0;
 }
 
-/* Remove the oversized curved navy transition above Explore */
+/* Remove the dome-shaped transition above the Founder section */
+#founder::before {
+  content: none;
+}
+
+/* Keep the Explore section's transition straight */
 #explore::before {
   content: none;
 }
 
-/* Keep the Explore section within the screen */
+/* Prevent horizontal overflow */
 #explore {
   overflow-x: clip;
+}
+
+/* Slightly smaller rounded corners on mobile */
+@media (max-width: 899px) {
+  .hero + .section-light {
+    border-radius: 24px 24px 0 0;
+  }
 }
 
 
