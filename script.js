@@ -4,6 +4,28 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* 0. Floating pill header on scroll */
+  var siteHeader = document.querySelector('.site-header');
+
+  if (siteHeader) {
+    var scrollThreshold = 80;
+    var scrollTicking = false;
+
+    function updateFloatingHeader() {
+      siteHeader.classList.toggle('is-compact', window.scrollY > scrollThreshold);
+      scrollTicking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateFloatingHeader);
+        scrollTicking = true;
+      }
+    }, { passive: true });
+
+    updateFloatingHeader();
+  }
+
   /* 1. Footer year: always shows the current year */
   var year = document.getElementById('year');
   if (year) { year.textContent = new Date().getFullYear(); }
