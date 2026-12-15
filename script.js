@@ -98,4 +98,146 @@
       wave.appendChild(bar);
     }
   });
-})();
+
+  /* 7. MUSPIRATION atmospheric particles */
+  (function () {
+    var canvas = document.getElementById('muspiration-particles');
+    if (!canvas || reduceMotion) { return; }
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) { return; }
+
+    var particles = [];
+    var width = 0;
+    var height = 0;
+    var dpr = 1;
+    var animationFrame;
+    var startTime = performance.now();
+
+    var cycleDuration = 24000;
+    var colours = [
+      'rgba(225, 232, 245,',
+      'rgba(190, 205, 225,',
+      'rgba(157, 184, 245,',
+      'rgba(255, 255, 255,'
+    ];
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function createParticle(index, count) {
+      return {
+        x: random(0, width),
+        y: random(0, height),
+        size: random(0.5, 1.8),
+        speed: random(0.08, 0.35),
+        drift: random(-0.3, 0.3),
+        phase: random(0, Math.PI * 2),
+        angle: (index / Math.max(1, count)) * Math.PI * 2,
+        orbit: random(20, Math.min(width, height) * 0.25),
+        alpha: random(0.2, 0.75),
+        colour: colours[Math.floor(random(0, colours.length))],
+        spark: Math.random() > 0.94
+      };
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var count = Math.min(
+        110,
+        Math.max(45, Math.round(width * height / 18000))
+      );
+
+      particles = [];
+      for (var i = 0; i < count; i++) {
+        particles.push(createParticle(i, count));
+      }
+    }
+
+    function smooth(value) {
+      return value * value * (3 - 2 * value);
+    }
+
+    function draw(time) {
+      if (document.hidden) {
+        animationFrame = requestAnimationFrame(draw);
+        return;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      var elapsed = time - startTime;
+      var progress = (elapsed % cycleDuration) / cycleDuration;
+
+      /* Gather particles towards a rotating formation, then disperse */
+      var gather = (1 - Math.cos(progress * Math.PI * 2)) / 2;
+      gather = smooth(gather);
+
+      var centreX = width * 0.5;
+      var centreY = height * 0.48;
+      var rotation = elapsed * 0.00016;
+
+      particles.forEach(function (p, index) {
+        p.x += p.drift * p.speed;
+        p.y -= p.speed;
+
+        if (p.x < -10) { p.x = width + 10; }
+        if (p.x > width + 10) { p.x = -10; }
+        if (p.y < -10) { p.y = height + 10; }
+
+        var angle = p.angle + rotation + index * 0.035;
+        var targetRadius = p.orbit * (p.spark ? 1.35 : 1);
+
+        var targetX = centreX + Math.cos(angle) * targetRadius;
+        var targetY = centreY + Math.sin(angle) * targetRadius * 0.65;
+
+        var x = p.x + (targetX - p.x) * gather;
+        var y = p.y + (targetY - p.y) * gather;
+
+        var twinkle = 0.65 + Math.sin(elapsed * 0.002 + p.phase) * 0.35;
+        var alpha = p.alpha * twinkle;
+
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.colour + alpha + ')';
+        ctx.shadowBlur = p.spark ? 12 : 5;
+        ctx.shadowColor = p.spark
+          ? 'rgba(157, 184, 245, 0.8)'
+          : 'rgba(220, 230, 255, 0.35)';
+        ctx.fill();
+
+        /* Occasional brighter sparks */
+        if (p.spark && Math.sin(elapsed * 0.003 + p.phase) > 0.88) {
+          ctx.beginPath();
+          ctx.arc(x, y, p.size * 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+          ctx.fill();
+        }
+      });
+
+      ctx.shadowBlur = 0;
+      animationFrame = requestAnimationFrame(draw);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !animationFrame) {
+        animationFrame = requestAnimationFrame(draw);
+      }
+    });
+
+    animationFrame = requestAnimationFrame(draw);
+  })();
