@@ -241,3 +241,5 @@
 
     animationFrame = requestAnimationFrame(draw);
   })();
+
+})();
