@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>About Emmanuel Chidiadi | MUSPIRATION</title>
+  <meta name="description" content="Get to know Emmanuel Chidiadi, the person behind MUSPIRATION. Music, curiosity, creativity and a little chess.">
+
+  <meta name="theme-color" content="#0B1E3F">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ABOUT PAGE */
+
+    .about-page {
+      background: #f7f9fd;
+      color: #0B1E3F;
+    }
+
+    /* HERO POSTER */
+
+    .personal-hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #0B1E3F;
+      isolation: isolate;
+    }
+
+    .personal-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        url("about-poster.jpeg.jpeg")
+        center 25% / cover no-repeat;
+      transform: scale(1.015);
+    }
+
+    .personal-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 16, 38, 0.04) 15%,
+        rgba(5, 16, 38, 0.18) 42%,
+        rgba(5, 16, 38, 0.82) 78%,
+        #0B1E3F 100%
+      );
+    }
+
+    .personal-hero-content {
+      width: 100%;
+      padding: 9rem 0 5rem;
+      color: white;
+    }
+
+    .personal-hero-content .kicker {
+      color: #9DB8F5;
+    }
+
+    .personal-hero h1 {
+      max-width: 850px;
+      margin-bottom: 1rem;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      line-height: 1.05;
+      color: white;
+    }
+
+    .personal-hero p {
+      max-width: 620px;
+      color: #e2eaf8;
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      line-height: 1.8;
+    }
+
+    .hero-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+    }
+
+    .hero-scroll span {
+      display: inline-block;
+      animation: gentle-down 1.8s infinite;
+    }
+
+    @keyframes gentle-down {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* INTRODUCTION */
+
+    .personal-intro {
+      position: relative;
+      margin-top: -1px;
+      padding: 6rem 0 5rem;
+      background: #0B1E3F;
+      color: white;
+    }
+
+    .personal-intro::before {
+      content: "";
+      position: absolute;
+      top: -65px;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background: #0B1E3F;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .intro-label {
+      color: #9DB8F5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .intro-grid h2 {
+      margin-top: 0.8rem;
+      color: white;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.2;
+    }
+
+    .intro-copy p {
+      margin-bottom: 1.2rem;
+      color: #dce6f7;
+      font-size: 1.03rem;
+      line-height: 1.9;
+    }
+
+    .intro-copy strong {
+      color: white;
+    }
+
+    /* PHOTO CAROUSEL */
+
+    .photo-section {
+      padding: 6rem 0;
+      overflow: hidden;
+      background: #f7f9fd;
+    }
+
+    .photo-heading {
+      max-width: 650px;
+      margin-bottom: 2.5rem;
+    }
+
+    .photo-heading h2 {
+      margin: 0.6rem 0 0.8rem;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    .photo-heading p {
+      color: #59677e;
+      line-height: 1.8;
+    }
+
+    .photo-carousel {
+      position: relative;
+      max-width: 850px;
+      margin-inline: auto;
+    }
+
+    .photo-frame {
+      overflow: hidden;
+      border-radius: 22px;
+      background: #0B1E3F;
+      box-shadow: 0 24px 65px rgba(11, 30, 63, 0.15);
+    }
+
+    .photo-track {
+      display: flex;
+      transition: transform 750ms cubic-bezier(.22,.75,.25,1);
+    }
+
+    .photo-slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-slide img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .carousel-buttons {
+      display: flex;
+      gap: 0.7rem;
+    }
+
+    .carousel-button {
+      width: 46px;
+      height: 46px;
+      border: 1px solid #cbd5e5;
+      border-radius: 50%;
+      background: white;
+      color: #0B1E3F;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .carousel-button:hover {
+      background: #2563EB;
+      color: white;
+      border-color: #2563EB;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border: 0;
+      border-radius: 20px;
+      background: #b9c5d8;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background: #2563EB;
+    }
+
+    /* PERSONAL INTERESTS */
+
+    .interests-section {
+      padding: 6rem 0;
+      background: white;
+    }
+
+    .interests-section h2 {
+      max-width: 700px;
+      margin: 0.6rem 0 2.5rem;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .interest-card {
+      padding: 2rem;
+      border: 1px solid #e1e7f0;
+      border-radius: 18px;
+      background: #f8faff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(11, 30, 63, 0.08);
+    }
+
+    .interest-card .number {
+      color: #2563EB;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .interest-card h3 {
+      margin: 0.8rem 0;
+      font-family: "Playfair Display", serif;
+      font-size: 1.5rem;
+    }
+
+    .interest-card p {
+      color: #59677e;
+      line-height: 1.8;
+    }
+
+    /* CHESS INVITATION */
+
+    .chess-section {
+      padding: 5rem 0;
+      background: #0B1E3F;
+      color: white;
+    }
+
+    .chess-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .chess-card h2 {
+      margin: 0.5rem 0;
+      color: white;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .chess-card p {
+      max-width: 600px;
+      color: #dce6f7;
+      line-height: 1.8;
+    }
+
+    .chess-link {
+      display: inline-flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 1.4rem;
+      border-radius: 9px;
+      background: #2563EB;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    .chess-link:hover {
+      background: white;
+      color: #0B1E3F;
+    }
+
+    /* FOOTER */
+
+    .about-footer {
+      padding: 2rem 0;
+      background: #07152e;
+      color: #dce6f7;
+    }
+
+    .about-footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .about-footer a {
+      color: #9DB8F5;
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      .personal-hero {
+        min-height: 88svh;
+      }
+
+      .personal-hero::before {
+        background-position: center top;
+      }
+
+      .personal-hero-content {
+        padding-bottom: 4rem;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .interest-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-slide {
+        aspect-ratio: 4 / 5;
+      }
+
+      .chess-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .about-footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-scroll span {
+        animation: none;
+      }
+
+      .photo-track {
+        transition: none;
+      }
+
+      .interest-card,
+      .carousel-button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="about-page" id="top">
+
+  <canvas id="muspiration-particles" aria-hidden="true"></canvas>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="index.html#top" aria-label="MUSPIRATION home">
+        <img src="Firefly_RemoveBackground.png" alt="MUSPIRATION logo" width="56" height="56">
+        <span class="brand-name">MUSPIRATION</span>
+      </a>
+
+      <button class="nav-toggle" type="button"
+        aria-controls="site-nav" aria-expanded="false"
+        aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html#about">MUSPIRATION</a></li>
+          <li><a href="index.html#explore">Explore</a></li>
+          <li><a href="#story">My Story</a></li>
+          <li><a href="#interests">Interests</a></li>
+          <li><a href="#chess">Chess</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- LANDING PAGE -->
+    <section class="personal-hero" aria-labelledby="personal-title">
+      <div class="container personal-hero-content">
+
+        <p class="kicker">A little beyond the brand</p>
+
+        <h1 id="personal-title">
+          The person behind the inspiration.
+        </h1>
+
+        <p>
+          Music, ideas, curiosity, a little humour,
+          and quite possibly an unnecessary number of questions.
+          Welcome to my corner of the internet.
+        </p>
+
+        <a class="hero-scroll" href="#story">
+          GET TO KNOW ME <span aria-hidden="true">↓</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- MY STORY -->
+    <section class="personal-intro" id="story">
+      <div class="container intro-grid">
+
+        <div>
+          <p class="intro-label">First things first</p>
+          <h2>So, who exactly am I?</h2>
+        </div>
+
+        <div class="intro-copy">
+          <p>
+            Hello! I'm <strong>Emmanuel Chinecherem Chidiadi</strong>,
+            though some people know me as <strong>D-stringspirationist</strong>.
+          </p>
+
+          <p>
+            I'm a Music student at the University of Port Harcourt,
+            a pianist, violinist, music enthusiast and an aspiring
+            music educator.
+          </p>
+
+          <p>
+            I've been drawn to music since I was younger, and over time
+            that interest has grown into something much bigger.
+            I enjoy learning about music, understanding how it works,
+            teaching what I know and discovering the people and stories
+            behind it.
+          </p>
+
+          <p>
+            I'm also someone with a curious mind. I can take a simple
+            question, ask "why?" about it, and somehow end up discussing
+            an entirely different subject. It's a habit. I'm working on it.
+            (No promises.)
+          </p>
+
+          <p>
+            This page is simply a chance to get to know the person
+            beyond the name, the projects and the microphone.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PHOTO CAROUSEL -->
+    <section class="photo-section" aria-labelledby="photos-title">
+
+      <div class="container">
+
+        <div class="photo-heading">
+          <p class="kicker">A few frames of me</p>
+          <h2 id="photos-title">Different moments. Same person.</h2>
+          <p>
+            Since a proper introduction deserves a few pictures,
+            here are some snapshots. More will join the collection
+            as life continues to provide material.
+          </p>
+        </div>
+
+        <div class="photo-carousel" id="photo-carousel">
+
+          <div class="photo-frame">
+            <div class="photo-track" id="photo-track">
+
+              <div class="photo-slide">
+                <img src="about-poster.jpeg.jpeg"
+                  alt="D-stringspirationist designed portrait poster">
+              </div>
+
+              <div class="photo-slide">
+                <img src="about-photo-2.webp.jpeg"
+                  alt="Portrait of Emmanuel Chidiadi">
+              </div>
+
+              <div class="photo-slide">
+                <img src="about-photo-3.webp.jpeg"
+                  alt="Another portrait of Emmanuel Chidiadi">
+              </div>
+
+              <div class="photo-slide">
+                <img src="founder-photo.jpg"
+                  alt="Emmanuel Chidiadi in a blue turtleneck">
+              </div>
+
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+
+            <div class="carousel-buttons">
+              <button class="carousel-button" id="photo-prev"
+                type="button" aria-label="Previous photograph">←</button>
+
+              <button class="carousel-button" id="photo-next"
+                type="button" aria-label="Next photograph">→</button>
+            </div>
+
+            <div class="carousel-dots" id="photo-dots"
+              aria-label="Choose photograph"></div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="interests-section" id="interests">
+      <div class="container">
+
+        <p class="kicker">A few things about me</p>
+        <h2>Beyond the music, there's more going on.</h2>
+
+        <div class="interest-grid">
+
+          <article class="interest-card">
+            <span class="number">01 / MUSIC</span>
+            <h3>Music is a big part of my world.</h3>
+            <p>
+              Piano, violin, music theory, composition and music education.
+              I enjoy understanding not just what we hear, but why it works.
+            </p>
+          </article>
+
+          <article class="interest-card">
+            <span class="number">02 / CURIOSITY</span>
+            <h3>I ask a lot of questions.</h3>
+            <p>
+              I enjoy exploring ideas, challenging assumptions and looking
+              at ordinary things from different perspectives. Sometimes
+              a simple conversation becomes a full philosophical investigation.
+            </p>
+          </article>
+
+          <article class="interest-card">
+            <span class="number">03 / WRITING</span>
+            <h3>Ideas sometimes become words.</h3>
+            <p>
+              I enjoy writing and explaining things, especially when
+              an idea can be made easier for someone else to understand.
+            </p>
+          </article>
+
+          <article class="interest-card">
+            <span class="number">04 / CHESS</span>
+            <h3>And then there's chess.</h3>
+            <p>
+              I enjoy the strategy, the patience and the occasional
+              moment when a position looks completely under control
+              until it suddenly isn't.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CHESS -->
+    <section class="chess-section" id="chess">
+      <div class="container chess-card">
+
+        <div>
+          <p class="intro-label">One more thing</p>
+          <h2>Think you can outplay me?</h2>
+          <p>
+            I'm always up for a game of chess.
+            Come with your best moves, not excuses.
+            I'll try to do the same.
+          </p>
+        </div>
+
+        <a class="chess-link"
+          href="https://www.chess.com/member/chidiadiemmanuel"
+          target="_blank" rel="noopener noreferrer">
+          Challenge me on Chess.com ↗
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="about-footer">
+    <div class="container about-footer-inner">
+      <p>© 2026 MUSPIRATION. A little more about the person behind it.</p>
+      <a href="index.html">← Back to MUSPIRATION</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    /* Personal photo carousel */
+    (function () {
+      const track = document.getElementById("photo-track");
+      const dotsContainer = document.getElementById("photo-dots");
+      const carousel = document.getElementById("photo-carousel");
+
+      if (!track || !dotsContainer || !carousel) return;
+
+      const slides = Array.from(track.children);
+      const previous = document.getElementById("photo-prev");
+      const next = document.getElementById("photo-next");
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      let current = 0;
+      let timer = null;
+
+      slides.forEach(function (_, index) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot";
+        dot.setAttribute("aria-label", "Show photograph " + (index + 1));
+
+        dot.addEventListener("click", function () {
+          showSlide(index);
+          restartTimer();
+        });
+
+        dotsContainer.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsContainer.children);
+
+      function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+
+        track.style.transform = "translateX(-" + (current * 100) + "%)";
+
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle("active", i === current);
+          dot.setAttribute("aria-current",
+            i === current ? "true" : "false");
+        });
+      }
+
+      function startTimer() {
+        if (reducedMotion) return;
+
+        timer = window.setInterval(function () {
+          showSlide(current + 1);
+        }, 4500);
+      }
+
+      function stopTimer() {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      function restartTimer() {
+        stopTimer();
+        startTimer();
+      }
+
+      previous.addEventListener("click", function () {
+        showSlide(current - 1);
+        restartTimer();
+      });
+
+      next.addEventListener("click", function () {
+        showSlide(current + 1);
+        restartTimer();
+      });
+
+      carousel.addEventListener("mouseenter", stopTimer);
+      carousel.addEventListener("mouseleave", startTimer);
+      carousel.addEventListener("focusin", stopTimer);
+      carousel.addEventListener("focusout", startTimer);
+
+      /* Touch swipe */
+      let touchStart = 0;
+
+      track.addEventListener("touchstart", function (event) {
+        touchStart = event.changedTouches[0].clientX;
+      }, { passive: true });
+
+      track.addEventListener("touchend", function (event) {
+        const difference = event.changedTouches[0].clientX - touchStart;
+
+        if (Math.abs(difference) > 45) {
+          showSlide(current + (difference < 0 ? 1 : -1));
+          restartTimer();
+        }
+      }, { passive: true });
+
+      showSlide(0);
+      startTimer();
+    })();
+  </script>
+
+</body>
+</html>
