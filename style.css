@@ -124,8 +124,8 @@ a { color: inherit; }
   .site-nav a { display: block; padding: 1rem 0; font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.02em; text-transform: none; font-weight: 600; }
   .site-nav a::after { display: none; }
   /* With JavaScript on, the menu is hidden until the button is pressed */
-  .js .site-nav { display: none; }
-  .js .site-nav.is-open { display: block; }
+  .site-nav { display: none; }
+  .site-nav.is-open { display: block; }
 }
 
 /* ---------- Buttons ---------- */
