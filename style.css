@@ -565,21 +565,22 @@ body::before {
 .hero {
   background:
     radial-gradient(
-      ellipse at 78% 38%,
-      rgba(37, 99, 235, 0.24) 0%,
-      rgba(23, 74, 131, 0.12) 28%,
-      transparent 58%
+      ellipse at 80% 35%,
+      rgba(37, 99, 235, 0.75) 0%,
+      rgba(37, 99, 235, 0.35) 30%,
+      transparent 65%
     ),
     radial-gradient(
-      ellipse at 12% 92%,
-      rgba(23, 74, 131, 0.20),
-      transparent 45%
+      ellipse at 10% 90%,
+      rgba(23, 74, 131, 0.65) 0%,
+      transparent 55%
     ),
     linear-gradient(
-      125deg,
+      120deg,
       #071426 0%,
-      #0B1E3F 48%,
-      #102D5C 100%
+      #0B1E3F 30%,
+      #174A83 65%,
+      #2563EB 100%
     );
 }
 
@@ -745,15 +746,16 @@ body::before {
 .hero {
   background:
     radial-gradient(
-      ellipse at 50% 42%,
-      rgba(37, 99, 235, 0.20),
-      transparent 58%
+      ellipse at 50% 35%,
+      rgba(37, 99, 235, 0.65),
+      transparent 65%
     ),
     linear-gradient(
-      160deg,
+      155deg,
       #071426 0%,
-      #0B1E3F 62%,
-      #102D5C 100%
+      #0B1E3F 35%,
+      #174A83 70%,
+      #2563EB 100%
     );
 }
 
@@ -1042,6 +1044,54 @@ body::before {
   }
 }
 
+/* MUSPIRATION Animated Gradient */
+.hero {
+  background-size:
+    160% 160%,
+    150% 150%,
+    200% 200%;
+
+  background-position:
+    0% 50%,
+    100% 50%,
+    0% 50%;
+
+  animation: muspirationGradientSweep 16s ease-in-out infinite alternate;
+}
+
+@keyframes muspirationGradientSweep {
+  0% {
+    background-position:
+      0% 50%,
+      100% 50%,
+      0% 50%;
+  }
+
+  100% {
+    background-position:
+      100% 50%,
+      0% 50%,
+      100% 50%;
+  }
+}
+
+/* Mobile optimisation */
+@media (max-width: 768px) {
+  .hero {
+    background-size:
+      150% 150%,
+      180% 180%;
+
+    animation-duration: 20s;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
+}
 
 
 
