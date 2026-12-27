@@ -565,16 +565,22 @@ body::before {
 .hero {
   background:
     radial-gradient(
-      ellipse at 78% 42%,
-      rgba(37, 99, 235, 0.20),
-      transparent 42%
+      ellipse at 78% 38%,
+      rgba(37, 99, 235, 0.24) 0%,
+      rgba(23, 74, 131, 0.12) 28%,
+      transparent 58%
     ),
     radial-gradient(
-      ellipse at 12% 90%,
-      rgba(37, 99, 235, 0.10),
-      transparent 38%
+      ellipse at 12% 92%,
+      rgba(23, 74, 131, 0.20),
+      transparent 45%
     ),
-    var(--navy);
+    linear-gradient(
+      125deg,
+      #071426 0%,
+      #0B1E3F 48%,
+      #102D5C 100%
+    );
 }
 
 .section-navy {
@@ -736,16 +742,20 @@ body::before {
 
 /* ---------- Mobile adjustments ---------- */
 
-@media (max-width: 899px) {
-  .hero {
-    background:
-      radial-gradient(
-        ellipse at 50% 65%,
-        rgba(37, 99, 235, 0.17),
-        transparent 55%
-      ),
-      var(--navy);
-  }
+.hero {
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(37, 99, 235, 0.20),
+      transparent 58%
+    ),
+    linear-gradient(
+      160deg,
+      #071426 0%,
+      #0B1E3F 62%,
+      #102D5C 100%
+    );
+}
 
   .pillar:hover {
     transform: none;
