@@ -1200,3 +1200,76 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   #collaborate .collab:hover { translate: none; }
 }
+
+
+/* =========================================================
+   22b  COLLABORATE: card spacing / padding only
+   Does not change glass appearance.
+   ========================================================= */
+
+#collaborate .collab {
+  /* More room on all sides; extra top + left so numbers clear the edge */
+  padding:
+    clamp(2rem, 3.6vw, 2.85rem)   /* top */
+    clamp(1.65rem, 3vw, 2.4rem)   /* right */
+    clamp(1.85rem, 3.2vw, 2.6rem) /* bottom */
+    clamp(1.85rem, 3.4vw, 2.65rem); /* left */
+
+  /* Let cards grow with content instead of feeling tight */
+  min-height: 12.5rem;
+  box-sizing: border-box;
+}
+
+/* Number sits farther from the top-left corner */
+#collaborate .collab-num {
+  margin-top: 0.15rem;
+  margin-bottom: 1.35rem;
+  padding-left: 0.05rem;
+  letter-spacing: 0.02em;
+}
+
+/* Heading: more air under the number, more room before the body */
+#collaborate .collab h3 {
+  margin-top: 0;
+  margin-bottom: 0.95rem;
+  padding-right: 0.25rem;
+  line-height: 1.3;
+}
+
+/* Description: comfortable line length and bottom clearance */
+#collaborate .collab p {
+  margin: 0;
+  padding-bottom: 0.15rem;
+  line-height: 1.7;
+  max-width: 34ch;
+}
+
+/* Tablet / mobile: keep the same breathing room, slightly tighter scale */
+@media (max-width: 899px) {
+  #collaborate .collab {
+    padding:
+      clamp(1.75rem, 4vw, 2.25rem)
+      clamp(1.5rem, 3.5vw, 2rem)
+      clamp(1.7rem, 3.8vw, 2.15rem)
+      clamp(1.65rem, 3.8vw, 2.15rem);
+    min-height: 0;
+  }
+
+  #collaborate .collab-num {
+    margin-bottom: 1.15rem;
+  }
+
+  #collaborate .collab h3 {
+    margin-bottom: 0.85rem;
+  }
+}
+
+@media (max-width: 599px) {
+  #collaborate .collab {
+    padding: 1.75rem 1.5rem 1.85rem 1.6rem;
+  }
+
+  #collaborate .collab p {
+    max-width: none;
+  }
+}
