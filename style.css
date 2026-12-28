@@ -1004,3 +1004,70 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   #explore .pillar:hover { translate: none; }
 }
+
+
+/* =========================================================
+   MUSPIRATION GLASSMORPHISM: COLLABORATE
+   ========================================================= */
+
+#collaborate .collab {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 0.20);
+  border-top: 1px solid rgb(255 255 255 / 0.42);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      120% 90% at 0% 0%,
+      rgb(255 255 255 / 0.14),
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.09),
+      rgb(255 255 255 / 0.025) 60%,
+      rgb(255 255 255 / 0.06)
+    ),
+    rgb(7 20 38 / 0.42);
+
+  box-shadow:
+    0 20px 45px -16px rgb(7 20 38 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05);
+
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+#collaborate .collab:hover {
+  transform: translateY(-5px);
+  border-color: rgb(157 184 245 / 0.48);
+  box-shadow:
+    0 25px 50px -16px rgb(7 20 38 / 0.65),
+    inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+@media (max-width: 899px) {
+  #collaborate .collab {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  #collaborate .collab:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #collaborate .collab {
+    background: rgb(7 20 38 / 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
