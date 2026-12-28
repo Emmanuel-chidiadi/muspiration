@@ -1007,67 +1007,119 @@ body::before {
 
 
 /* =========================================================
-   MUSPIRATION GLASSMORPHISM: COLLABORATE
+   22  COLLABORATE WITH US: FROSTED-GLASS PANEL
+   Matches the What We Explore glassmorphism design.
    ========================================================= */
 
+#collaborate {
+  position: relative;
+  --collab-alpha: 0.32;
+  --collab-hover-alpha: 0.42;
+  --collab-blur: 14px;
+}
+
+/* Ambient light behind the panel */
+#collaborate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 35% at 10% 35%, rgb(var(--cobalt-rgb) / 0.20), transparent 70%),
+    radial-gradient(38% 32% at 90% 65%, rgb(var(--ocean-rgb) / 0.48), transparent 70%);
+}
+
+/* Main glass panel */
 #collaborate .collab {
   position: relative;
-  padding: clamp(1.5rem, 3vw, 2rem);
-  border: 1px solid rgb(255 255 255 / 0.20);
-  border-top: 1px solid rgb(255 255 255 / 0.42);
-  border-radius: 22px;
+  isolation: isolate;
+  border: 0;
+  border-radius: clamp(18px, 2vw, 24px);
 
-  background:
-    radial-gradient(
-      120% 90% at 0% 0%,
-      rgb(255 255 255 / 0.14),
-      transparent 55%
-    ),
-    linear-gradient(
-      145deg,
-      rgb(255 255 255 / 0.09),
-      rgb(255 255 255 / 0.025) 60%,
-      rgb(255 255 255 / 0.06)
-    ),
-    rgb(7 20 38 / 0.42);
+  background-color: rgb(var(--midnight-rgb) / var(--collab-alpha));
+  background-image:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.12), transparent 55%),
+    linear-gradient(145deg, rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.015) 55%, rgb(255 255 255 / 0.045));
 
   box-shadow:
-    0 20px 45px -16px rgb(7 20 38 / 0.55),
-    inset 0 1px 0 rgb(255 255 255 / 0.18),
-    inset 0 -1px 0 rgb(255 255 255 / 0.05);
+    0 18px 40px -20px rgb(var(--midnight-rgb) / 0.70),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04);
 
-  -webkit-backdrop-filter: blur(16px) saturate(145%);
-  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--collab-blur)) saturate(140%);
+  backdrop-filter: blur(var(--collab-blur)) saturate(140%);
 
   transition:
-    transform 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    background-color 0.35s ease,
+    box-shadow 0.35s ease,
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-#collaborate .collab:hover {
-  transform: translateY(-5px);
-  border-color: rgb(157 184 245 / 0.48);
-  box-shadow:
-    0 25px 50px -16px rgb(7 20 38 / 0.65),
-    inset 0 1px 0 rgb(255 255 255 / 0.25);
+/* Gradient glass edge */
+#collaborate .collab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.75;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.42),
+    rgb(255 255 255 / 0.08) 34%,
+    rgb(255 255 255 / 0.03) 66%,
+    rgb(255 255 255 / 0.20)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
-@media (max-width: 899px) {
-  #collaborate .collab {
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
+/* Blue glow */
+#collaborate .collab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(90% 70% at 50% 0%, rgb(var(--cobalt-rgb) / 0.30), transparent 70%);
+  transition: opacity 0.35s ease;
+}
 
+/* Desktop hover */
+@media (hover: hover) and (min-width: 900px) {
   #collaborate .collab:hover {
-    transform: none;
+    translate: 0 -5px;
+    background-color: rgb(var(--ocean-rgb) / var(--collab-hover-alpha));
+    box-shadow:
+      0 28px 52px -20px rgb(var(--midnight-rgb) / 0.80),
+      0 0 0 1px rgb(var(--soft-rgb) / 0.10),
+      inset 0 1px 0 rgb(255 255 255 / 0.24);
   }
+
+  #collaborate .collab:hover::before { opacity: 1; }
+  #collaborate .collab:hover::after { opacity: 1; }
+}
+
+/* Mobile */
+@media (max-width: 899px) {
+  #collaborate { --collab-blur: 9px; }
+}
+
+/* Fallbacks */
+@supports (not (backdrop-filter: blur(1px))) and (not (-webkit-backdrop-filter: blur(1px))) {
+  #collaborate { --collab-alpha: 0.72; --collab-hover-alpha: 0.78; }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  #collaborate .collab {
-    background: rgb(7 20 38 / 0.94);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
+  #collaborate { --collab-alpha: 0.72; --collab-hover-alpha: 0.78; }
+  #collaborate .collab { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #collaborate .collab:hover { translate: none; }
 }
