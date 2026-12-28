@@ -1044,56 +1044,63 @@ body::before {
   }
 }
 
-/* MUSPIRATION Animated Gradient */
+/* MUSPIRATION: Cinematic White Light Sweep */
+
 .hero {
-  background-size:
-    160% 160%,
-    150% 150%,
-    200% 200%;
-
-  background-position:
-    0% 50%,
-    100% 50%,
-    0% 50%;
-
-  animation: muspirationGradientSweep 16s ease-in-out infinite alternate;
+  position: relative;
+  isolation: isolate;
+  background-color: #050B16;
 }
 
-@keyframes muspirationGradientSweep {
+.hero-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.08) 45%,
+      rgba(255, 255, 255, 0.75) 49%,
+      rgba(255, 255, 255, 0.18) 51%,
+      transparent 58%
+    );
+
+  background-size: 220% 100%;
+  background-position: 120% 50%;
+
+  animation: whiteLightSweep 7s ease-in-out infinite alternate;
+}
+
+@keyframes whiteLightSweep {
   0% {
-    background-position:
-      0% 50%,
-      100% 50%,
-      0% 50%;
+    background-position: 120% 50%;
   }
 
   100% {
-    background-position:
-      100% 50%,
-      0% 50%,
-      100% 50%;
+    background-position: -20% 50%;
   }
 }
 
 /* Mobile optimisation */
-@media (max-width: 768px) {
-  .hero {
-    background-size:
-      150% 150%,
-      180% 180%;
-
-    animation-duration: 20s;
+@media (max-width: 899px) {
+  .hero::before {
+    background-size: 300% 100%;
+    animation-duration: 9s;
   }
 }
 
-/* Respect reduced-motion preferences */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .hero {
+  .hero::before {
     animation: none;
   }
 }
-
-
-
-
-
