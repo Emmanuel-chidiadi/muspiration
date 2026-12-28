@@ -1006,6 +1006,197 @@ body::before {
 }
 
 
+/* =========================================================
+   22  COLLABORATE WITH US: FROSTED-GLASS CARDS
+   Mirrors #explore (section 21). Scoped to #collaborate only.
+   ========================================================= */
+
+#collaborate {
+  position: relative;
+  overflow-x: clip;
+  --collab-alpha: 0.32;
+  --collab-hover-alpha: 0.42;
+  --collab-blur: 14px;
+}
+
+/* Soft light behind the cards so the frost has something to catch */
+#collaborate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 30% at 12% 34%, rgb(var(--cobalt-rgb) / 0.20), transparent 70%),
+    radial-gradient(34% 28% at 88% 66%, rgb(var(--ocean-rgb) / 0.55), transparent 70%);
+}
+
+/* Cards as separate panels with gap (column counts unchanged) */
+#collaborate .collab-grid {
+  position: relative;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+/* Decorative orbs at opposite corners of the grid */
+#collaborate .collab-grid {
+  --orb: clamp(84px, 10vw, 160px);
+}
+#collaborate .collab-grid::before,
+#collaborate .collab-grid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: var(--orb);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#collaborate .collab-grid::before {
+  top: calc(var(--orb) * -0.55);
+  right: calc(var(--orb) * -0.7);
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgb(var(--soft-rgb) / 0.40),
+    rgb(var(--cobalt-rgb) / 0.58) 46%,
+    rgb(var(--ocean-rgb) / 0.70) 100%
+  );
+}
+#collaborate .collab-grid::after {
+  bottom: calc(var(--orb) * -0.55);
+  left: calc(var(--orb) * -0.7);
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgb(var(--soft-rgb) / 0.30),
+    rgb(var(--cobalt-rgb) / 0.50) 46%,
+    rgb(var(--ocean-rgb) / 0.70) 100%
+  );
+}
+
+/* The glass card */
+#collaborate .collab {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 0;
+  border-top: 0; /* retire the old cobalt top rule under this scope */
+  border-radius: clamp(18px, 2vw, 24px);
+  background-color: rgb(var(--midnight-rgb) / var(--collab-alpha));
+  background-image:
+    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.12), transparent 55%),
+    linear-gradient(
+      145deg,
+      rgb(255 255 255 / 0.07),
+      rgb(255 255 255 / 0.015) 55%,
+      rgb(255 255 255 / 0.045)
+    );
+  box-shadow:
+    0 18px 40px -20px rgb(var(--midnight-rgb) / 0.70),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(255 255 255 / 0.04);
+  -webkit-backdrop-filter: blur(var(--collab-blur)) saturate(140%);
+  backdrop-filter: blur(var(--collab-blur)) saturate(140%);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Edge light */
+#collaborate .collab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.75;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.42),
+    rgb(255 255 255 / 0.08) 34%,
+    rgb(255 255 255 / 0.03) 66%,
+    rgb(255 255 255 / 0.20)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 0.35s ease;
+}
+
+/* Soft blue bloom on hover (behind text) */
+#collaborate .collab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    90% 70% at 50% 0%,
+    rgb(var(--cobalt-rgb) / 0.30),
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+}
+
+#collaborate .collab-num {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--soft);
+}
+
+#collaborate .collab h3 {
+  margin-bottom: 0.65rem;
+  font-size: 1.3rem;
+  color: var(--white);
+}
+
+#collaborate .collab p {
+  color: var(--text-dark-muted);
+  font-size: 0.98rem;
+}
+
+/* Desktop hover only */
+@media (hover: hover) and (min-width: 900px) {
+  #collaborate .collab:hover {
+    translate: 0 -6px;
+    background-color: rgb(var(--ocean-rgb) / var(--collab-hover-alpha));
+    box-shadow:
+      0 28px 52px -20px rgb(var(--midnight-rgb) / 0.80),
+      0 0 0 1px rgb(var(--soft-rgb) / 0.10),
+      inset 0 1px 0 rgb(255 255 255 / 0.24),
+      inset 0 -1px 0 rgb(255 255 255 / 0.05);
+  }
+  #collaborate .collab:hover::before { opacity: 1; }
+  #collaborate .collab:hover::after { opacity: 1; }
+}
+
+/* Tablet / mobile: lighter blur */
+@media (max-width: 899px) {
+  #collaborate { --collab-blur: 9px; }
+  #collaborate .collab { border-radius: 20px; }
+}
+
+/* Fallbacks */
+@supports (not (backdrop-filter: blur(1px))) and (not (-webkit-backdrop-filter: blur(1px))) {
+  #collaborate { --collab-alpha: 0.72; --collab-hover-alpha: 0.78; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #collaborate { --collab-alpha: 0.72; --collab-hover-alpha: 0.78; }
+  #collaborate .collab {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #collaborate .collab:hover { translate: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   #collaborate .collab:hover { translate: none; }
 }
