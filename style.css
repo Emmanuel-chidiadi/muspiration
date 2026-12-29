@@ -1278,3 +1278,10 @@ body::before {
     max-width: none;
   }
 }
+
+/* Founder section: improve the supporting paragraph */
+#founder .founder-text > p:not(.kicker):not(.lead) {
+  font-size: clamp(1rem, 1.15vw, 1.1rem);
+  line-height: 1.8;
+  max-width: 42rem;
+}
