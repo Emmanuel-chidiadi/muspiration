@@ -366,8 +366,9 @@
     var dx = px - 0.5;
     var dy = py - 0.5;
     var s = activeCard.style;
-    s.setProperty('--rx', (-dy * 2 * def.tilt).toFixed(2) + 'deg');
-    s.setProperty('--ry', (dx * 2 * def.tilt).toFixed(2) + 'deg');
+    var k = lastMove.pointerType === 'touch' ? 0.8 : 1;   /* a finger gets a gentler tilt than a mouse */
+    s.setProperty('--rx', (-dy * 2 * def.tilt * k).toFixed(2) + 'deg');
+    s.setProperty('--ry', (dx * 2 * def.tilt * k).toFixed(2) + 'deg');
     s.setProperty('--tx', (dx * 2 * def.pull).toFixed(2) + 'px');
     s.setProperty('--ty', (dy * 2 * def.pull).toFixed(2) + 'px');
     s.setProperty('--mx', (px * 100).toFixed(1) + '%');
@@ -459,6 +460,53 @@
         if (!moveFrame) { moveFrame = window.requestAnimationFrame(followPointer); }
       }
     }, { passive: true });
+    /* Touch: the same tilt, driven by the finger. Nothing here calls
+       preventDefault, and the cards use touch-action: pan-y (style.css), so
+       the browser keeps full control of vertical scrolling: if the finger starts to scroll the
+       page, the browser sends pointercancel and the card is released at once.
+       The tilt only engages after a short hold (so a quick scroll flick never
+       tilts anything) and is dropped if the finger drifts vertically first. */
+    var touchCard = null;
+    var touchTimer = 0;
+    var touchStart = null;
+
+    function touchEnd() {
+      window.clearTimeout(touchTimer);
+      touchCard = null;
+      touchStart = null;
+      leaveCard();   /* clears the variables; the CSS transition eases the card back */
+    }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch' || !e.isPrimary) { return; }
+      var card = e.target.closest ? e.target.closest('[data-col]') : null;
+      if (!card || !card._set || !card._set.def.tilt) { return; }
+      touchEnd();
+      touchCard = card;
+      touchStart = { x: e.clientX, y: e.clientY };
+      lastMove = e;
+      touchTimer = window.setTimeout(function () {
+        if (!touchCard) { return; }
+        leaveCard();
+        activeCard = touchCard;
+        activeCard.classList.add('is-hot');
+        if (!moveFrame) { moveFrame = window.requestAnimationFrame(followPointer); }
+      }, 70);
+    }, { passive: true });
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'touch' || !e.isPrimary || !touchCard) { return; }
+      lastMove = e;
+      if (activeCard === touchCard) {
+        if (!moveFrame) { moveFrame = window.requestAnimationFrame(followPointer); }
+      } else if (Math.abs(e.clientY - touchStart.y) > 8) {
+        touchEnd();   /* moving up or down before the hold: this is a scroll, not a tilt */
+      }
+    }, { passive: true });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      document.addEventListener(type, function (e) {
+        if (e.pointerType === 'touch' && e.isPrimary) { touchEnd(); }
+      }, { passive: true });
+    });
+
     document.documentElement.addEventListener('mouseleave', leaveCard);
     window.addEventListener('blur', leaveCard);
     window.addEventListener('scroll', leaveCard, { passive: true });
