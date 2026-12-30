@@ -11,9 +11,24 @@
   <meta name="description" content="MUSPIRATION is a music-first creative media brand exploring music, people, stories and the wider creative world. MUSIC. PEOPLE. STORIES.">
   <meta name="theme-color" content="#0B1E3F">
 
-  <!-- Adds a "js" class so the page can tell whether JavaScript is running -->
-  <script>document.documentElement.classList.add('js');</script>
+ <!-- Adds a "js" class so the page can tell whether JavaScript is running -->
+<script>
+  document.documentElement.classList.add('js');
+</script>
 
+<!-- Prepares the hero for the musical transformation -->
+<script>
+  if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('hm-pending');
+
+    setTimeout(function () {
+      if (!window.hmStarted) {
+        document.documentElement.classList.remove('hm-pending');
+      }
+    }, 5000);
+  }
+</script>
+  
   <!-- Social sharing preview (shown when the link is shared) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MUSPIRATION">
@@ -33,6 +48,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero-music.css">
  
 <script type="application/ld+json">
 {
@@ -410,9 +426,10 @@
       <p>&copy; <span id="year">2026</span> MUSPIRATION. All rights reserved.</p>
       <a class="to-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
     </div>
- </footer>
+</footer>
 
 <script src="script.js"></script>
+<script src="hero-music.js"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
 <script>
