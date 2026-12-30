@@ -472,28 +472,21 @@
       resizeTimer = window.setTimeout(layoutCards, 150);
     });
 
-   /* Tilt, magnet and light: mouse and pen only, on large screens */
-var finePointer = window.matchMedia(
-  '(hover: hover) and (pointer: fine) and (min-width: 900px)'
-);
+/* Tilt, magnet and light: mouse and pen only, on large screens */
+var finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
 
 document.addEventListener('pointerdown', function (e) {
   lastPointerType = e.pointerType;
 }, { passive: true });
 
 document.addEventListener('pointermove', function (e) {
-  if (
-    (e.pointerType !== 'mouse' && e.pointerType !== 'pen') ||
-    !finePointer.matches
-  ) {
+  if ((e.pointerType !== 'mouse' && e.pointerType !== 'pen') || !finePointer.matches) {
     return;
   }
 
   lastPointerType = e.pointerType;
 
-  var card = e.target.closest
-    ? e.target.closest('[data-col]')
-    : null;
+  var card = e.target.closest ? e.target.closest('[data-col]') : null;
 
   if (card && !(card._set && card._set.def.tilt)) {
     card = null;
@@ -571,71 +564,76 @@ document.addEventListener('pointermove', function (e) {
     window.addEventListener('blur', leaveCard);
     window.addEventListener('scroll', leaveCard, { passive: true });
 
-   /* Click or tap: a soft ripple from the point of contact. */
-document.addEventListener('click', function (e) {
-  var card = e.target.closest ? e.target.closest('[data-col]') : null;
+       /* Click or tap: a soft ripple from the point of contact. */
+    document.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('[data-col]') : null;
 
-  if (
-    !card ||
-    !card._set ||
-    card._set.def.mode === 'staff' ||
-    card._set.def.mode === 'hero'
-  ) {
-    return;
-  }
-
-  ripple(card, e);
-
-  var chip = e.target.closest(
-    '.pillar-icon, .collab-icon, .interest-icon'
-  );
-
-  if (lastPointerType === 'touch' || chip) {
-    playIcon(card);
-  }
-
-  if (chip) {
-    pluck(card);
-  }
-});
-
-/* =========================================
-   MUSPIRATION HERO PANEL ENTRANCE
-   ========================================= */
-
-(function () {
-  function animateHeroPanel() {
-    const panel = document.querySelector('.hero-text');
-
-    if (!panel) return;
-
-    const reduceMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (reduceMotion) return;
-
-    panel.animate(
-      [
-        { left: '-90px', opacity: 0 },
-        { left: '0px', opacity: 1 }
-      ],
-      {
-        duration: 1100,
-        delay: 150,
-        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        fill: 'both'
+      if (
+        !card ||
+        !card._set ||
+        card._set.def.mode === 'staff' ||
+        card._set.def.mode === 'hero'
+      ) {
+        return;
       }
-    );
-  }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener(
-      'DOMContentLoaded',
-      animateHeroPanel,
-      { once: true }
-    );
-  } else {
-    animateHeroPanel();
-  }
+      ripple(card, e);
+
+      var chip = e.target.closest(
+        '.pillar-icon, .collab-icon, .interest-icon'
+      );
+
+      if (lastPointerType === 'touch' || chip) {
+        playIcon(card);
+      }
+
+      if (chip) {
+        pluck(card);
+      }
+    });
+
+
+    /* =========================================
+       MUSPIRATION HERO PANEL ENTRANCE
+       ========================================= */
+
+    (function () {
+      function animateHeroPanel() {
+        var panel = document.querySelector('.hero-text');
+
+        if (!panel) {
+          return;
+        }
+
+        if (reduceMotion) {
+          return;
+        }
+
+        panel.animate(
+          [
+            { left: '-90px', opacity: 0 },
+            { left: '0px', opacity: 1 }
+          ],
+          {
+            duration: 1100,
+            delay: 150,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'both'
+          }
+        );
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener(
+          'DOMContentLoaded',
+          animateHeroPanel,
+          { once: true }
+        );
+      } else {
+        animateHeroPanel();
+      }
+    })();
+
+  })();
+
 })();
