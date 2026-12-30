@@ -276,11 +276,11 @@
         card, (c) plays icons, and (d) one optional soft note on icon click.
         Skipped entirely for visitors who prefer reduced motion. */
   var CARD_SETS = [
-    { grid: '#explore .pillars', card: '.pillar', mode: 'beat', tilt: 7, pull: 5,
+    { grid: '#explore .pillars', card: '.pillar', mode: 'beat', tilt: 9.5, pull: 5,
       notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25] },            /* C major pentatonic */
-    { grid: '#collaborate .collab-grid', card: '.collab', mode: 'ensemble', tilt: 5, pull: 4,
+    { grid: '#collaborate .collab-grid', card: '.collab', mode: 'ensemble', tilt: 6.75, pull: 4,
       notes: [261.63, 329.63, 392.00, 523.25] },                            /* a C major chord */
-    { grid: '.interest-grid', card: '.interest-card', mode: 'deal', tilt: 3.5, pull: 4,
+    { grid: '.interest-grid', card: '.interest-card', mode: 'deal', tilt: 4.75, pull: 4,
       notes: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00] },            /* A minor pentatonic */
     { grid: '.statements', card: '.statement', mode: 'staff' }
   ];
