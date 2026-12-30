@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -26,47 +25,54 @@
       color: #0B1E3F;
     }
 
-    /* HERO */
+    /* HERO
+       Desktop: the poster sits on the right at its natural 3:4 shape, so
+       the whole portrait (face included) is visible, and the text sits on
+       navy to its left. Tablet and mobile: the poster fills the top of the
+       hero and fades into navy, with the text underneath it.
+       Layers: navy background (-3) < poster (-2). No overlay sits over the
+       face; the only fades are on the poster's own edges. */
 
     .personal-hero {
+      --poster: url("about-poster.jpeg.jpeg");
+      /* width available to the text column, between the container edge and
+         the poster's faded left edge (desktop) */
+      --text-w: clamp(18rem, calc(100vw - 75svh - max(0px, (100vw - 1200px) / 2) - var(--gutter) + 1rem), 34rem);
       min-height: 100svh;
       position: relative;
       display: flex;
       align-items: flex-end;
       overflow: hidden;
-      background: #0B1E3F;
+      background:
+        radial-gradient(ellipse 55% 70% at 22% 78%, rgba(23, 74, 131, 0.55), transparent 70%),
+        radial-gradient(ellipse 40% 45% at 6% 8%, rgba(37, 99, 235, 0.16), transparent 70%),
+        #0B1E3F;
       isolation: isolate;
     }
 
     .personal-hero::before {
       content: "";
       position: absolute;
-      inset: 0;
       z-index: -2;
-      background:
-        url("about-poster.jpeg.jpeg")
-        center 5% / cover no-repeat;
-      transform: scale(1.015);
-    }
-
-    .personal-hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        to bottom,
-        rgba(5, 16, 38, 0.02) 10%,
-        rgba(5, 16, 38, 0.08) 35%,
-        rgba(5, 16, 38, 0.65) 68%,
-        rgba(5, 16, 38, 0.94) 88%,
-        #0B1E3F 100%
-      );
+      top: 0;
+      right: 0;
+      bottom: 0;
+      aspect-ratio: 3 / 4;                /* the poster's own shape, so nothing is cropped */
+      background: var(--poster) center top / cover no-repeat;
+      /* fade the poster's left edge into the navy, and its very bottom into the next section */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.7) 26%, #000 40%),
+        linear-gradient(to bottom, #000 94%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.7) 26%, #000 40%),
+        linear-gradient(to bottom, #000 94%, transparent 100%);
+      mask-composite: intersect;
     }
 
     .personal-hero-content {
       width: 100%;
-      padding: 9rem 0 5rem;
+      padding: 9rem var(--gutter) 5rem;   /* keeps the container's side padding (it was being reset to 0) */
       color: white;
     }
 
@@ -76,31 +82,69 @@
       border-radius: 6px;
       background: rgba(11, 30, 63, 0.88);
       color: #ffffff;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.16em;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
 
+    /* Headline: Instrument Serif carries the voice, Fraunces italic
+       punctuates one phrase, and the size steps down and up like speech.
+         small italic   "Okay, let's stop the"
+         Fraunces       "big grammar."
+         large          "This is me."
+         large italic   "Me, me, me."  (soft blue)                        */
     .personal-hero h1 {
-      max-width: 850px;
-      margin-bottom: 1rem;
+      max-width: var(--text-w);
+      margin: 1.1rem 0 1.25rem;
       font-family: var(--font-display);
-      font-size: clamp(2.8rem, 7vw, 6rem);
-      font-weight: 800;
-      line-height: 1.05;
+      font-size: clamp(3rem, min(7.4vw, calc(var(--text-w) / 5.2)), 6.75rem);
+      font-weight: var(--display-weight);
+      line-height: 1.02;
+      letter-spacing: 0.012em;
       color: #ffffff;
-      -webkit-text-stroke: 1px #0B1E3F;
+      /* thin outline drawn outside the letters only, so it never eats into the lettering */
+      -webkit-text-stroke: 1px #071426;
+      paint-order: stroke fill;
       text-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.85),
-        0 0 22px rgba(0, 0, 0, 0.55);
+        0 2px 6px rgba(5, 16, 38, 0.55),
+        0 0 28px rgba(5, 16, 38, 0.55);
+    }
+
+    .personal-hero h1 span { display: block; }
+
+    .ph-lead {
+      margin-bottom: 0.2em;
+      font-size: 0.4em;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      color: #dce6f7;
+      -webkit-text-stroke: 0;
+      text-shadow: 0 1px 8px rgba(5, 16, 38, 0.8);
+    }
+
+    .ph-grammar {
+      margin-bottom: 0.04em;
+      font-family: var(--font-editorial);
+      font-size: 0.74em;
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+      font-optical-sizing: auto;
+    }
+
+    .ph-echo {
+      font-style: italic;
+      color: var(--soft);
     }
 
     .personal-hero p {
-      max-width: 620px;
+      max-width: min(620px, var(--text-w));
       color: #e2eaf8;
       font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: var(--weight-desc);
       line-height: 1.8;
     }
 
@@ -126,6 +170,38 @@
       50% { transform: translateY(6px); }
     }
 
+    /* Short laptop screens (for example 1366 x 768): keep the scroll link on the first screen */
+    @media (min-width: 900px) and (max-height: 820px) {
+      .personal-hero-content { padding-top: 6.5rem; padding-bottom: 3.5rem; }
+    }
+
+    /* Tablet and mobile: poster on top, text underneath */
+    @media (max-width: 899px) {
+      .personal-hero {
+        --poster-h: min(133.4vw, 62svh);
+        --text-w: 100%;
+        min-height: 88svh;
+      }
+
+      .personal-hero::before {
+        right: 0;
+        left: 0;
+        bottom: auto;
+        height: var(--poster-h);
+        aspect-ratio: auto;
+        background-position: center 55%;   /* keeps the face in frame when the poster is cropped */
+        -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 90%);
+        mask-image: linear-gradient(to bottom, #000 60%, transparent 90%);
+      }
+
+      .personal-hero-content {
+        padding-top: calc(var(--poster-h) - 4.5rem);
+        padding-bottom: 3.5rem;
+      }
+
+      .personal-hero h1 { font-size: clamp(2.9rem, 12.4vw, 5.4rem); }
+    }
+
     /* INTRODUCTION */
 
     .personal-intro {
@@ -143,15 +219,16 @@
       align-items: start;
     }
 
-   .intro-label {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  color: #9DB8F5;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
+    /* Fraunces italic lead-ins ("First things first", "Okay, one more thing...") */
+    .intro-label {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      color: #9DB8F5;
+      font-size: 1.1rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
 
     .intro-grid h2 {
       margin-top: 0.8rem;
@@ -592,6 +669,8 @@
       text-align: center;
     }
 
+    .visitor-note .intro-label { color: var(--cobalt-text); }   /* soft blue is too pale on this light background */
+
     .visitor-note h2 {
       margin: 0.7rem 0 1rem;
       font-family: var(--font-display);
@@ -626,22 +705,6 @@
     /* MOBILE */
 
     @media (max-width: 760px) {
-      .personal-hero {
-        min-height: 88svh;
-      }
-
-      .personal-hero::before {
-        background-position: center 5%;
-      }
-
-      .personal-hero-content {
-        padding-bottom: 4rem;
-      }
-
-      .personal-hero h1 {
-        -webkit-text-stroke: 0.7px #0B1E3F;
-      }
-
       .intro-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
@@ -721,7 +784,10 @@
         <p class="kicker">A little beyond the brand</p>
 
         <h1 id="personal-title">
-          Okay, let's stop the big grammar. This is me. Me, me, me.
+          <span class="ph-lead">Okay, let's stop the</span>
+          <span class="ph-grammar">big grammar.</span>
+          <span class="ph-me">This is me.</span>
+          <span class="ph-echo">Me, me, me.</span>
         </h1>
 
         <p>
@@ -743,7 +809,7 @@
 
         <div>
           <p class="intro-label">First things first</p>
-          <h2>So, who exactly am I?</h2>
+          <h2>So, who <em class="accent">exactly</em> am I?</h2>
         </div>
 
         <div class="intro-copy">
@@ -973,7 +1039,7 @@
 
         <p class="intro-label">Before you leave...</p>
 
-        <h2>Please, don't scatter my website.</h2>
+        <h2>Please, don't <em class="accent">scatter</em> my website.</h2>
 
         <p>
           Feel free to explore, click around, read things and
@@ -1126,5 +1192,3 @@
 
 </body>
 </html>
-
-
