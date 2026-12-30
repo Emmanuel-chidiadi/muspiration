@@ -564,7 +564,7 @@ document.addEventListener('pointermove', function (e) {
     window.addEventListener('blur', leaveCard);
     window.addEventListener('scroll', leaveCard, { passive: true });
 
-       /* Click or tap: a soft ripple from the point of contact. */
+           /* Click or tap: a soft ripple from the point of contact. */
     document.addEventListener('click', function (e) {
       var card = e.target.closest ? e.target.closest('[data-col]') : null;
 
@@ -592,57 +592,62 @@ document.addEventListener('pointermove', function (e) {
       }
     });
 
+  })(); /* End of card-interaction system */
+
+
   /* =========================================
-   MUSPIRATION HERO ENTRANCE
-   Panel from left, logo from right
-   ========================================= */
+     MUSPIRATION HERO ENTRANCE
+     Panel from left, logo from right
+     ========================================= */
 
-(function () {
-  function animateHeroEntrance() {
-    var panel = document.querySelector('.hero-text');
-    var logo = document.querySelector('.hero-art img');
+  (function () {
+    function animateHeroEntrance() {
+      var panel = document.querySelector('.hero-text');
+      var logo = document.querySelector('.hero-art img');
 
-    if (!panel || !logo || reduceMotion) return;
+      if (!panel || !logo || reduceMotion) return;
 
-    var panelRect = panel.getBoundingClientRect();
-    var logoRect = logo.getBoundingClientRect();
+      var panelRect = panel.getBoundingClientRect();
+      var logoRect = logo.getBoundingClientRect();
 
-    var panelDistance = window.innerWidth + panelRect.right + 40;
-    var logoDistance = window.innerWidth - logoRect.left + 40;
+      var panelDistance = window.innerWidth + panelRect.right + 40;
+      var logoDistance = window.innerWidth - logoRect.left + 40;
 
-    var settings = {
-      duration: 1800,
-      delay: 150,
-      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      fill: 'forwards'
-    };
+      var settings = {
+        duration: 1800,
+        delay: 150,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        fill: 'forwards'
+      };
 
-    var panelAnimation = panel.animate([
-      { transform: 'translateX(-' + panelDistance + 'px)', opacity: 0 },
-      { transform: 'translateX(18px)', opacity: 1, offset: 0.8 },
-      { transform: 'translateX(0)', opacity: 1 }
-    ], settings);
+      var panelAnimation = panel.animate([
+        { transform: 'translateX(-' + panelDistance + 'px)', opacity: 0 },
+        { transform: 'translateX(18px)', opacity: 1, offset: 0.8 },
+        { transform: 'translateX(0)', opacity: 1 }
+      ], settings);
 
-    var logoAnimation = logo.animate([
-      { transform: 'translateX(' + logoDistance + 'px)', opacity: 0 },
-      { transform: 'translateX(-18px)', opacity: 1, offset: 0.8 },
-      { transform: 'translateX(0)', opacity: 1 }
-    ], settings);
+      var logoAnimation = logo.animate([
+        { transform: 'translateX(' + logoDistance + 'px)', opacity: 0 },
+        { transform: 'translateX(-18px)', opacity: 1, offset: 0.8 },
+        { transform: 'translateX(0)', opacity: 1 }
+      ], settings);
 
-    panelAnimation.onfinish = function () {
-      panelAnimation.cancel();
-    };
+      panelAnimation.onfinish = function () {
+        panelAnimation.cancel();
+      };
 
-    logoAnimation.onfinish = function () {
-      logoAnimation.cancel();
-    };
-  }
+      logoAnimation.onfinish = function () {
+        logoAnimation.cancel();
+      };
+    }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', animateHeroEntrance, {
-      once: true
-    });
-  } else {
-    animateHeroEntrance();
-  }
-})();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', animateHeroEntrance, {
+        once: true
+      });
+    } else {
+      animateHeroEntrance();
+    }
+  })();
+
+})(); /* End of main website script */
