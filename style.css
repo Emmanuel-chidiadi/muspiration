@@ -1499,3 +1499,17 @@ body.about-page .interest-card::after { z-index: -2; }
   .statement h3 { transition: letter-spacing 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
   .statement:hover h3 { letter-spacing: 0.28em; }
 }
+
+/* ---- Touch: same tilt as the mouse, driven by the finger (script.js section 8) ----
+   touch-action: pan-y pinch-zoom hands the browser vertical scrolling and
+   pinch-zoom, exactly as before. Without it, the browser would also claim a
+   sideways drag (even though the page has no sideways scroll) and cancel the
+   finger tracking the moment it moved left or right. Also: no grey tap flash. */
+.js #explore .pillar,
+.js #collaborate .collab,
+.js body.about-page .interest-card { touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .js #explore .pillar.is-hot,
+  .js #collaborate .collab.is-hot,
+  .js body.about-page .interest-card.is-hot { will-change: transform; }
+}
