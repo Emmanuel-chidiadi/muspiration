@@ -100,6 +100,7 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible');
+          helloCard(entry.target);   /* section 8: the card's icon says hello */
           obs.unobserve(entry.target);
         }
       });
@@ -265,6 +266,215 @@
     });
 
     animationFrame = requestAnimationFrame(draw);
+  })();
+
+  /* 8. Card motion: staggered entrances, light, tilt, icon personalities.
+        The entrance itself is CSS (style.css section 23) and rides on the
+        .is-visible class added by section 5, so there is only one observer.
+        This section only (a) works out each card's column, so the stagger
+        follows the visual grid at any width, (b) follows the mouse over a
+        card, (c) plays icons, and (d) one optional soft note on icon click.
+        Skipped entirely for visitors who prefer reduced motion. */
+  var CARD_SETS = [
+    { grid: '#explore .pillars', card: '.pillar', mode: 'beat', tilt: 7, pull: 5,
+      notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25] },            /* C major pentatonic */
+    { grid: '#collaborate .collab-grid', card: '.collab', mode: 'ensemble', tilt: 5, pull: 4,
+      notes: [261.63, 329.63, 392.00, 523.25] },                            /* a C major chord */
+    { grid: '.interest-grid', card: '.interest-card', mode: 'deal', tilt: 3.5, pull: 4,
+      notes: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00] },            /* A minor pentatonic */
+    { grid: '.statements', card: '.statement', mode: 'staff' }
+  ];
+  var cardSets = [];
+  var activeCard = null;
+  var lastMove = null;
+  var moveFrame = 0;
+  var lastPointerType = 'mouse';
+  var audioCtx = null;
+
+  /* Icon movement: adds .is-play for a moment (CSS does the rest). Declared
+     as functions so section 5 can call helloCard before this section runs. */
+  function playIcon(card) {
+    if (reduceMotion || card.classList.contains('is-play')) { return; }
+    card.classList.add('is-play');
+    window.clearTimeout(card._playTimer);
+    card._playTimer = window.setTimeout(function () { card.classList.remove('is-play'); }, 1500);
+  }
+
+  /* When a card is revealed, its icon plays once, after the card's own
+     entrance has completely finished. The entrance is a CSS animation, so
+     the script waits for that animation's own "finished" signal (stagger
+     delay and duration included, whatever the CSS says). If the animation
+     cannot be found, it falls back to adding the two computed times. */
+  function helloCard(el) {
+    if (!el._set || el._set.def.mode === 'staff') { return; }
+    var play = function () { window.setTimeout(function () { playIcon(el); }, 80); };
+    var entrance = el.getAnimations ? el.getAnimations().filter(function (a) { return a.animationName === 'mus-card-in'; })[0] : null;
+    if (entrance) {
+      entrance.finished.then(play, function () { /* cancelled: do nothing */ });
+      return;
+    }
+    var cs = window.getComputedStyle(el);
+    var toMs = function (v) { return (parseFloat(v) || 0) * (/ms/.test(v) ? 1 : 1000); };
+    window.setTimeout(play, toMs(cs.animationDelay.split(',')[0]) + toMs(cs.animationDuration.split(',')[0]));
+  }
+
+  function layoutCards() {
+    function unique(list) {
+      return list.filter(function (v, i) { return list.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+    }
+    cardSets.forEach(function (set) {
+      var lefts = unique(set.cards.map(function (c) { return Math.round(c.offsetLeft); }));
+      var tops = unique(set.cards.map(function (c) { return Math.round(c.offsetTop); }));
+      var n = lefts.length;
+      set.cards.forEach(function (c, i) {
+        var col = lefts.indexOf(Math.round(c.offsetLeft));
+        var row = tops.indexOf(Math.round(c.offsetTop));
+        var d = 0;
+        var side = n > 1 ? (col * 2 < n - 1 ? 'l' : 'r') : (i % 2 ? 'r' : 'l');
+        if (n === 1) { col = i % 2; }   /* one column: alternate heavy and light beats */
+        if (n > 1) {
+          if (set.def.mode === 'beat') { d = col * 90 + row * 80; }
+          else if (set.def.mode === 'ensemble') { d = n === 4 ? Math.abs(col - 1.5) * 120 : col * 100 + row * 80; }
+          else if (set.def.mode === 'deal') { d = col * 150 + row * 80; }
+          else { d = col * 140; }
+        }
+        c.style.setProperty('--d', Math.round(d) + 'ms');
+        c.setAttribute('data-col', col);
+        c.setAttribute('data-side', side);
+      });
+    });
+  }
+
+  function leaveCard() {
+    if (!activeCard) { return; }
+    activeCard.classList.remove('is-hot');
+    ['--rx', '--ry', '--tx', '--ty', '--mx', '--my', '--ea'].forEach(function (p) {
+      activeCard.style.removeProperty(p);
+    });
+    activeCard = null;
+  }
+
+  function followPointer() {
+    moveFrame = 0;
+    if (!activeCard || !lastMove) { return; }
+    var def = activeCard._set.def;
+    var rect = activeCard.getBoundingClientRect();
+    var px = (lastMove.clientX - (rect.left + rect.width / 2)) / activeCard.offsetWidth + 0.5;
+    var py = (lastMove.clientY - (rect.top + rect.height / 2)) / activeCard.offsetHeight + 0.5;
+    px = Math.min(1, Math.max(0, px));
+    py = Math.min(1, Math.max(0, py));
+    var dx = px - 0.5;
+    var dy = py - 0.5;
+    var s = activeCard.style;
+    s.setProperty('--rx', (-dy * 2 * def.tilt).toFixed(2) + 'deg');
+    s.setProperty('--ry', (dx * 2 * def.tilt).toFixed(2) + 'deg');
+    s.setProperty('--tx', (dx * 2 * def.pull).toFixed(2) + 'px');
+    s.setProperty('--ty', (dy * 2 * def.pull).toFixed(2) + 'px');
+    s.setProperty('--mx', (px * 100).toFixed(1) + '%');
+    s.setProperty('--my', (py * 100).toFixed(1) + '%');
+    s.setProperty('--ea', (Math.atan2(dx, -dy) * 180 / Math.PI + 180).toFixed(1) + 'deg');
+  }
+
+  /* One soft plucked note, only when an icon is clicked or tapped */
+  function pluck(card) {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { return; }
+    try {
+      audioCtx = audioCtx || new AC();
+      if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+      var notes = card._set.def.notes;
+      card._clicks = (card._clicks || 0) + 1;
+      var freq = notes[(card._idx + (card._clicks - 1) * 2) % notes.length];
+      var t = audioCtx.currentTime;
+      var master = audioCtx.createGain();
+      master.gain.setValueAtTime(0.0001, t);
+      master.gain.exponentialRampToValueAtTime(0.09, t + 0.012);
+      master.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      master.connect(audioCtx.destination);
+      [['triangle', freq, 1], ['sine', freq * 2, 0.28]].forEach(function (p) {
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = p[0];
+        osc.frequency.value = p[1];
+        gain.gain.value = p[2];
+        osc.connect(gain);
+        gain.connect(master);
+        osc.start(t);
+        osc.stop(t + 1.2);
+      });
+    } catch (err) { /* sound is a bonus; ignore any failure */ }
+  }
+
+  function ripple(card, e) {
+    var rect = card.getBoundingClientRect();
+    var dot = document.createElement('span');
+    dot.className = 'mus-ripple';
+    dot.setAttribute('aria-hidden', 'true');
+    dot.style.left = (e.clientX - rect.left) + 'px';
+    dot.style.top = (e.clientY - rect.top) + 'px';
+    card.appendChild(dot);
+    dot.addEventListener('animationend', function () { dot.remove(); });
+    window.setTimeout(function () { dot.remove(); }, 1000);
+  }
+
+  (function () {
+    if (reduceMotion) { return; }
+
+    CARD_SETS.forEach(function (def) {
+      var grid = document.querySelector(def.grid);
+      if (!grid) { return; }
+      var cards = Array.prototype.filter.call(grid.children, function (c) { return c.matches(def.card); });
+      if (!cards.length) { return; }
+      var set = { def: def, cards: cards };
+      cards.forEach(function (c, i) { c._set = set; c._idx = i; });
+      cardSets.push(set);
+    });
+    if (!cardSets.length) { return; }
+
+    layoutCards();
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(layoutCards, 150);
+    });
+
+    /* Tilt, magnet and light: mouse and pen only, on large screens */
+    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+    document.addEventListener('pointerdown', function (e) { lastPointerType = e.pointerType; }, { passive: true });
+    document.addEventListener('pointermove', function (e) {
+      if ((e.pointerType !== 'mouse' && e.pointerType !== 'pen') || !finePointer.matches) { return; }
+      lastPointerType = e.pointerType;
+      var card = e.target.closest ? e.target.closest('[data-col]') : null;
+      if (card && !(card._set && card._set.def.tilt)) { card = null; }
+      if (card !== activeCard) {
+        leaveCard();
+        if (card) {
+          activeCard = card;
+          card.classList.add('is-hot');
+          playIcon(card);
+        }
+      }
+      if (activeCard) {
+        lastMove = e;
+        if (!moveFrame) { moveFrame = window.requestAnimationFrame(followPointer); }
+      }
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', leaveCard);
+    window.addEventListener('blur', leaveCard);
+    window.addEventListener('scroll', leaveCard, { passive: true });
+
+    /* Click or tap: a soft ripple from the point of contact. On touch the
+       tap also plays the icon (there is no hover). Clicking an icon itself
+       plucks a note. A click does not fire while scrolling, so this is
+       safe on touch screens. */
+    document.addEventListener('click', function (e) {
+      var card = e.target.closest ? e.target.closest('[data-col]') : null;
+      if (!card || !card._set || card._set.def.mode === 'staff') { return; }
+      ripple(card, e);
+      var chip = e.target.closest('.pillar-icon, .collab-icon, .interest-icon');
+      if (lastPointerType === 'touch' || chip) { playIcon(card); }
+      if (chip) { pluck(card); }
+    });
   })();
 
 })();
