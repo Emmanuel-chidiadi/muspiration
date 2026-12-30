@@ -594,46 +594,78 @@ document.addEventListener('pointermove', function (e) {
 
 
     /* =========================================
-       MUSPIRATION HERO PANEL ENTRANCE
-       ========================================= */
+   MUSPIRATION HERO ENTRANCE
+   Panel from left, logo from right
+   ========================================= */
 
-    (function () {
-      function animateHeroPanel() {
-        var panel = document.querySelector('.hero-text');
+(function () {
+  function animateHeroEntrance() {
+    var panel = document.querySelector('.hero-text');
+    var logo = document.querySelector('.hero-art img');
 
-        if (!panel) {
-          return;
+    if (!panel || !logo || reduceMotion) {
+      return;
+    }
+
+    var panelRect = panel.getBoundingClientRect();
+    var logoRect = logo.getBoundingClientRect();
+
+    var panelDistance = window.innerWidth + panelRect.right + 40;
+    var logoDistance = window.innerWidth - logoRect.left + 40;
+
+    var entranceSettings = {
+      duration: 1700,
+      delay: 150,
+      easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      fill: 'both'
+    };
+
+    panel.animate(
+      [
+        {
+          left: -panelDistance + 'px',
+          opacity: 0
+        },
+        {
+          left: '18px',
+          opacity: 1,
+          offset: 0.78
+        },
+        {
+          left: '0px',
+          opacity: 1
         }
+      ],
+      entranceSettings
+    );
 
-        if (reduceMotion) {
-          return;
+    logo.animate(
+      [
+        {
+          translate: logoDistance + 'px 0',
+          opacity: 0
+        },
+        {
+          translate: '-18px 0',
+          opacity: 1,
+          offset: 0.78
+        },
+        {
+          translate: '0px 0',
+          opacity: 1
         }
+      ],
+      entranceSettings
+    );
+  }
 
-        panel.animate(
-          [
-            { left: '-90px', opacity: 0 },
-            { left: '0px', opacity: 1 }
-          ],
-          {
-            duration: 1100,
-            delay: 150,
-            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-            fill: 'both'
-          }
-        );
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener(
-          'DOMContentLoaded',
-          animateHeroPanel,
-          { once: true }
-        );
-      } else {
-        animateHeroPanel();
-      }
-    })();
-
-  })();
-
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded',
+      animateHeroEntrance,
+      { once: true }
+    );
+  } else {
+    animateHeroEntrance();
+  }
 })();
