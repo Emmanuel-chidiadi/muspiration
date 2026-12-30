@@ -275,15 +275,48 @@
         follows the visual grid at any width, (b) follows the mouse over a
         card, (c) plays icons, and (d) one optional soft note on icon click.
         Skipped entirely for visitors who prefer reduced motion. */
-  var CARD_SETS = [
-    { grid: '#explore .pillars', card: '.pillar', mode: 'beat', tilt: 9.5, pull: 5,
-      notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25] },            /* C major pentatonic */
-    { grid: '#collaborate .collab-grid', card: '.collab', mode: 'ensemble', tilt: 6.75, pull: 4,
-      notes: [261.63, 329.63, 392.00, 523.25] },                            /* a C major chord */
-    { grid: '.interest-grid', card: '.interest-card', mode: 'deal', tilt: 4.75, pull: 4,
-      notes: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00] },            /* A minor pentatonic */
-    { grid: '.statements', card: '.statement', mode: 'staff' }
-  ];
+ var CARD_SETS = [
+  {
+    grid: '#explore .pillars',
+    card: '.pillar',
+    mode: 'beat',
+    tilt: 9.5,
+    pull: 5,
+    notes: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25]
+  }, /* C major pentatonic */
+
+  {
+    grid: '#collaborate .collab-grid',
+    card: '.collab',
+    mode: 'ensemble',
+    tilt: 6.75,
+    pull: 4,
+    notes: [261.63, 329.63, 392.00, 523.25]
+  }, /* C major chord */
+
+  {
+    grid: '.interest-grid',
+    card: '.interest-card',
+    mode: 'deal',
+    tilt: 4.75,
+    pull: 4,
+    notes: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00]
+  }, /* A minor pentatonic */
+
+  {
+    grid: '.statements',
+    card: '.statement',
+    mode: 'staff'
+  },
+
+  {
+    grid: '.hero-grid',
+    card: '.hero-text, .hero-art',
+    mode: 'hero',
+    tilt: 6,
+    pull: 3.5
+  }
+];
   var cardSets = [];
   var activeCard = null;
   var lastMove = null;
@@ -306,7 +339,7 @@
      delay and duration included, whatever the CSS says). If the animation
      cannot be found, it falls back to adding the two computed times. */
   function helloCard(el) {
-    if (!el._set || el._set.def.mode === 'staff') { return; }
+    if (   !el._set ||   el._set.def.mode === 'staff' ||   el._set.def.mode === 'hero' ) {   return; }
     var play = function () { window.setTimeout(function () { playIcon(el); }, 80); };
     var entrance = el.getAnimations ? el.getAnimations().filter(function (a) { return a.animationName === 'mus-card-in'; })[0] : null;
     if (entrance) {
@@ -439,27 +472,54 @@
       resizeTimer = window.setTimeout(layoutCards, 150);
     });
 
-    /* Tilt, magnet and light: mouse and pen only, on large screens */
-    var finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
-    document.addEventListener('pointerdown', function (e) { lastPointerType = e.pointerType; }, { passive: true });
-    document.addEventListener('pointermove', function (e) {
-      if ((e.pointerType !== 'mouse' && e.pointerType !== 'pen') || !finePointer.matches) { return; }
-      lastPointerType = e.pointerType;
-      var card = e.target.closest ? e.target.closest('[data-col]') : null;
-      if (card && !(card._set && card._set.def.tilt)) { card = null; }
-      if (card !== activeCard) {
-        leaveCard();
-        if (card) {
-          activeCard = card;
-          card.classList.add('is-hot');
-          playIcon(card);
-        }
+   /* Tilt, magnet and light: mouse and pen only, on large screens */
+var finePointer = window.matchMedia(
+  '(hover: hover) and (pointer: fine) and (min-width: 900px)'
+);
+
+document.addEventListener('pointerdown', function (e) {
+  lastPointerType = e.pointerType;
+}, { passive: true });
+
+document.addEventListener('pointermove', function (e) {
+  if (
+    (e.pointerType !== 'mouse' && e.pointerType !== 'pen') ||
+    !finePointer.matches
+  ) {
+    return;
+  }
+
+  lastPointerType = e.pointerType;
+
+  var card = e.target.closest
+    ? e.target.closest('[data-col]')
+    : null;
+
+  if (card && !(card._set && card._set.def.tilt)) {
+    card = null;
+  }
+
+  if (card !== activeCard) {
+    leaveCard();
+
+    if (card) {
+      activeCard = card;
+      card.classList.add('is-hot');
+
+      if (card._set.def.mode !== 'hero') {
+        playIcon(card);
       }
-      if (activeCard) {
-        lastMove = e;
-        if (!moveFrame) { moveFrame = window.requestAnimationFrame(followPointer); }
-      }
-    }, { passive: true });
+    }
+  }
+
+  if (activeCard) {
+    lastMove = e;
+
+    if (!moveFrame) {
+      moveFrame = window.requestAnimationFrame(followPointer);
+    }
+  }
+}, { passive: true });
     /* Touch: the same tilt, driven by the finger. Nothing here calls
        preventDefault, and the cards use touch-action: pan-y (style.css), so
        the browser keeps full control of vertical scrolling: if the finger starts to scroll the
@@ -511,18 +571,71 @@
     window.addEventListener('blur', leaveCard);
     window.addEventListener('scroll', leaveCard, { passive: true });
 
-    /* Click or tap: a soft ripple from the point of contact. On touch the
-       tap also plays the icon (there is no hover). Clicking an icon itself
-       plucks a note. A click does not fire while scrolling, so this is
-       safe on touch screens. */
-    document.addEventListener('click', function (e) {
-      var card = e.target.closest ? e.target.closest('[data-col]') : null;
-      if (!card || !card._set || card._set.def.mode === 'staff') { return; }
-      ripple(card, e);
-      var chip = e.target.closest('.pillar-icon, .collab-icon, .interest-icon');
-      if (lastPointerType === 'touch' || chip) { playIcon(card); }
-      if (chip) { pluck(card); }
-    });
-  })();
+   /* Click or tap: a soft ripple from the point of contact. */
+document.addEventListener('click', function (e) {
+  var card = e.target.closest ? e.target.closest('[data-col]') : null;
 
+  if (
+    !card ||
+    !card._set ||
+    card._set.def.mode === 'staff' ||
+    card._set.def.mode === 'hero'
+  ) {
+    return;
+  }
+
+  ripple(card, e);
+
+  var chip = e.target.closest(
+    '.pillar-icon, .collab-icon, .interest-icon'
+  );
+
+  if (lastPointerType === 'touch' || chip) {
+    playIcon(card);
+  }
+
+  if (chip) {
+    pluck(card);
+  }
+});
+
+/* =========================================
+   MUSPIRATION HERO PANEL ENTRANCE
+   ========================================= */
+
+(function () {
+  function animateHeroPanel() {
+    const panel = document.querySelector('.hero-text');
+
+    if (!panel) return;
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    if (reduceMotion) return;
+
+    panel.animate(
+      [
+        { left: '-90px', opacity: 0 },
+        { left: '0px', opacity: 1 }
+      ],
+      {
+        duration: 1100,
+        delay: 150,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        fill: 'both'
+      }
+    );
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener(
+      'DOMContentLoaded',
+      animateHeroPanel,
+      { once: true }
+    );
+  } else {
+    animateHeroPanel();
+  }
 })();
