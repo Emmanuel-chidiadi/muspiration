@@ -1,0 +1,8 @@
+/* MUSPIRATION hero transformation. Only active while <html> has .hm-pending */
+.hm-pending .hero-text > :not(.hm-canvas) { opacity: 0; }
+.hm-pending .hero-text .btn-row { pointer-events: none; }
+.hero-text > canvas.hm-canvas {
+  position: absolute; inset: 0; z-index: 3;
+  width: 100%; height: 100%;
+  border-radius: inherit; pointer-events: none;
+}
