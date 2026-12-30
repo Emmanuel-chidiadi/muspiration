@@ -613,58 +613,44 @@ document.addEventListener('pointermove', function (e) {
     var panelDistance = window.innerWidth + panelRect.right + 40;
     var logoDistance = window.innerWidth - logoRect.left + 40;
 
-    var entranceSettings = {
+    var settings = {
       duration: 1700,
       delay: 150,
       easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
       fill: 'both'
     };
 
-    panel.animate(
+    var panelAnimation = panel.animate(
       [
-        {
-          left: -panelDistance + 'px',
-          opacity: 0
-        },
-        {
-          left: '18px',
-          opacity: 1,
-          offset: 0.78
-        },
-        {
-          left: '0px',
-          opacity: 1
-        }
+        { translate: '-' + panelDistance + 'px 0', opacity: 0 },
+        { translate: '18px 0', opacity: 1, offset: 0.78 },
+        { translate: '0px 0', opacity: 1 }
       ],
-      entranceSettings
+      settings
     );
 
-    logo.animate(
+    var logoAnimation = logo.animate(
       [
-        {
-          translate: logoDistance + 'px 0',
-          opacity: 0
-        },
-        {
-          translate: '-18px 0',
-          opacity: 1,
-          offset: 0.78
-        },
-        {
-          translate: '0px 0',
-          opacity: 1
-        }
+        { translate: logoDistance + 'px 0', opacity: 0 },
+        { translate: '-18px 0', opacity: 1, offset: 0.78 },
+        { translate: '0px 0', opacity: 1 }
       ],
-      entranceSettings
+      settings
     );
+
+    panelAnimation.onfinish = function () {
+      panelAnimation.cancel();
+    };
+
+    logoAnimation.onfinish = function () {
+      logoAnimation.cancel();
+    };
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener(
-      'DOMContentLoaded',
-      animateHeroEntrance,
-      { once: true }
-    );
+    document.addEventListener('DOMContentLoaded', animateHeroEntrance, {
+      once: true
+    });
   } else {
     animateHeroEntrance();
   }
