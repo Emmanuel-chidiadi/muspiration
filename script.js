@@ -592,8 +592,7 @@ document.addEventListener('pointermove', function (e) {
       }
     });
 
-
-    /* =========================================
+  /* =========================================
    MUSPIRATION HERO ENTRANCE
    Panel from left, logo from right
    ========================================= */
@@ -603,9 +602,7 @@ document.addEventListener('pointermove', function (e) {
     var panel = document.querySelector('.hero-text');
     var logo = document.querySelector('.hero-art img');
 
-    if (!panel || !logo || reduceMotion) {
-      return;
-    }
+    if (!panel || !logo || reduceMotion) return;
 
     var panelRect = panel.getBoundingClientRect();
     var logoRect = logo.getBoundingClientRect();
@@ -614,29 +611,23 @@ document.addEventListener('pointermove', function (e) {
     var logoDistance = window.innerWidth - logoRect.left + 40;
 
     var settings = {
-      duration: 1700,
+      duration: 1800,
       delay: 150,
       easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-      fill: 'both'
+      fill: 'forwards'
     };
 
-    var panelAnimation = panel.animate(
-      [
-        { translate: '-' + panelDistance + 'px 0', opacity: 0 },
-        { translate: '18px 0', opacity: 1, offset: 0.78 },
-        { translate: '0px 0', opacity: 1 }
-      ],
-      settings
-    );
+    var panelAnimation = panel.animate([
+      { transform: 'translateX(-' + panelDistance + 'px)', opacity: 0 },
+      { transform: 'translateX(18px)', opacity: 1, offset: 0.8 },
+      { transform: 'translateX(0)', opacity: 1 }
+    ], settings);
 
-    var logoAnimation = logo.animate(
-      [
-        { translate: logoDistance + 'px 0', opacity: 0 },
-        { translate: '-18px 0', opacity: 1, offset: 0.78 },
-        { translate: '0px 0', opacity: 1 }
-      ],
-      settings
-    );
+    var logoAnimation = logo.animate([
+      { transform: 'translateX(' + logoDistance + 'px)', opacity: 0 },
+      { transform: 'translateX(-18px)', opacity: 1, offset: 0.8 },
+      { transform: 'translateX(0)', opacity: 1 }
+    ], settings);
 
     panelAnimation.onfinish = function () {
       panelAnimation.cancel();
